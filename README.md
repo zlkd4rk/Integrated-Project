@@ -42,4 +42,4 @@ El proyecto se distribuye bajo la licencia MIT.
  **[Enlace directo al PDF dentro de GitHub para la Fase 3](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase3_POO_Grupo_5.pdf)**
 
 ## Fase 4 (Documento para Programación Orientada a Objetos)
- **[Enlace directo al PDF dentro de GitHub para la Fase 4](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase3_POO_Grupo_5.pdf)**
+ **[Enlace directo al PDF dentro de GitHub para la Fase 4](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase4_POO_Grupo5.pdf)**
