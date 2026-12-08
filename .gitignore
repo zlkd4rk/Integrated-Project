@@ -59,3 +59,7 @@ app-go/app-go
 # Variables de entorno (permitir plantilla de ejemplo)
 *.env
 !.env.example
+# Entorno virtual con punto (el que usó tu compañero) y datos locales JSON
+.venv/
+app-go/data/
+Thumbs.db
