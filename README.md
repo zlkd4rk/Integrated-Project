@@ -20,6 +20,12 @@ El proyecto implementa una solución tecnológica distribuida entre dos sedes (S
 - **Auth-Service:** API REST desarrollada en FastAPI (Python) para el registro, autenticación con contraseña (*bcrypt*), verificación en dos pasos mediante código OTP de 6 dígitos (vigencia de 5 minutos) y emisión de tokens JWT (`HS256`).
 - **Network:** Infraestructura de red segmentada mediante VLANs, enrutamiento OSPFv2, Router-on-a-Stick con OpenWrt y switches Cisco, conectando ambas sedes a través de un enlace inalámbrico.
 
+## Requisitos de Ejecución
+**Software**: Go 1.23+, Python 3.10+, Cisco Packet Tracer.
+**Dependencias Python**: fastapi, uvicorn, bcrypt, PyJWT (listadas en auth-service/requirements.txt).
+*Infraestructura*: Imágenes de OpenWrt, switches Cisco (LACP/PAgP, RSTP).
+*Despliegue*: WSL (Windows Subsystem for Linux) o entorno Linux/Windows nativo.
+
 ## Estructura del Repositorio
 
 ```text
