@@ -1,45 +1,56 @@
 # Integrated-Project
 # Plataforma Empresarial Distribuida: Sistema de Gestión de Correos
 
-Este repositorio contiene el código fuente, los servicios de autenticación y la documentación de la infraestructura de red.
+Este repositorio contiene el código fuente (cliente y servidor en Go), el microservicio de autenticación en FastAPI, la configuración de infraestructura de red y la documentación técnica del proyecto integrador.
 
-## Presentación del Proyecto 
-**[Enlace al video de presentación](https://drive.google.com/drive/folders/1nvStXRS_E7MsvUriILg4JqHhyJCze5G3?usp=sharing)**
+## Presentación del Proyecto
+- **[Enlace al video de presentación](https://drive.google.com/drive/folders/1nvStXRS_E7MsvUriILg4JqHhyJCze5G3?usp=sharing)**
+
+## Documentación Académica (POO)
+- **[Fase 2 — Especificación y Arquitectura](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/POO%20Fase%202%20PI.pdf)**
+- **[Fase 3 — Diseño Detallado y Plan de Pruebas](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase3_POO_Grupo_5.pdf)**
+- **[Fase 4 — Informe Final de Implementación y Pruebas](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase4_POO_Grupo5.pdf)**
+
+---
 
 ## Arquitectura del Proyecto
 
 El proyecto implementa una solución tecnológica distribuida entre dos sedes (Sede A y Sede B), integrando desarrollo de software, seguridad e infraestructura de comunicaciones:
-*   **App-Go:** Servidor backend desarrollado en Go para la gestión de mensajería y correos internos.
-*   **Auth-Service:** API REST desarrollada en FastAPI (Python) para la emisión y validación de tokens de acceso seguro.
-*   **Network:** Infraestructura de red segmentada mediante VLANs, enrutamiento OSPFv2, Router-on-a-Stick con OpenWrt y switches Cisco, conectando ambas sedes a través de un enlace inalámbrico.
+- **App-Go:** Servidor HTTP REST y cliente de consola desarrollados en Go para la gestión de correos internos, control de propiedad (anti-IDOR) y administración por roles.
+- **Auth-Service:** API REST desarrollada en FastAPI (Python) para el registro, autenticación con contraseña (*bcrypt*), verificación en dos pasos mediante código OTP de 6 dígitos (vigencia de 5 minutos) y emisión de tokens JWT (`HS256`).
+- **Network:** Infraestructura de red segmentada mediante VLANs, enrutamiento OSPFv2, Router-on-a-Stick con OpenWrt y switches Cisco, conectando ambas sedes a través de un enlace inalámbrico.
 
 ## Estructura del Repositorio
 
-*   `/app-go`: Código fuente del sistema de correos (backend).
-*   `/auth-service`: Servicio de autenticación y gestión de credenciales.
-*   `/network`: Entregables de red, diagramas lógicos/físicos, tablas VLSM y respaldos de configuración de Cisco/OpenWrt.
-*   `/docs`: Documentación académica, informes de planificación y análisis estadístico.
-
-## Requisitos de Ejecución
-
-*   **Software:** Go 1.20+, Python 3.10+, Cisco Packet Tracer.
-*   **Infraestructura:** Imágenes de OpenWrt x86, switches Cisco (LACP/PAgP, RSTP).
-*   **Despliegue:** WSL (Windows Subsystem for Linux) o entorno Linux nativo.
-
-## Autores y Responsabilidades
-
-*   **Juan Andrés Pesantez:** Integración de la aplicación Go/FastAPI, reglas de firewall, pruebas finales de enrutamiento, documentación y gestión del repositorio Git.
-*   **Ariel Yumbillo:** Configuraciones de Capa 2 (VLAN, enlaces troncales 802.1Q, EtherChannel, RSTP), reglas de firewall, pruebas finales de enrutamiento y documentación.
-*   **Israel Farfán:**  Integration of the Go/FastAPI application, firewall rules, and final routing tests, Layer 3 edge implementation (OpenWrt, OSPF, DHCP, NAT).
-
-## Licencia
-El proyecto se distribuye bajo la licencia MIT. 
-
-## Fase 2 (Documento para Programación Orientada a Objetos)
- **[Enlace directo al PDF dentro de GitHub](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/POO%20Fase%202%20PI.pdf)**
-
-## Fase 3 (Documento para Programación Orientada a Objetos)
- **[Enlace directo al PDF dentro de GitHub para la Fase 3](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase3_POO_Grupo_5.pdf)**
-
-## Fase 4 (Documento para Programación Orientada a Objetos)
- **[Enlace directo al PDF dentro de GitHub para la Fase 4](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase4_POO_Grupo5.pdf)**
+```text
+Integrated-Project/
+├── app-go/
+│   ├── cmd/
+│   │   ├── cliente/main.go         # Punto de entrada del cliente de consola
+│   │   └── servidor/main.go        # Punto de entrada del servidor HTTP
+│   ├── internal/
+│   │   ├── cliente/cliente.go      # Cliente HTTP con inyección de token Bearer JWT
+│   │   ├── config/config.go        # Lectura de configuración desde variables de entorno
+│   │   ├── handler/handler.go      # Rutas REST, validaciones IDOR y proxy hacia FastAPI
+│   │   ├── interfaz/menu.go        # Menús interactivos de consola
+│   │   ├── middleware/
+│   │   │   ├── jwt.go              # Validación de firma HMAC-SHA256 y control de rol admin
+│   │   │   └── jwt_test.go         # Pruebas unitarias de tokens JWT
+│   │   ├── modelo/modelo.go        # Estructuras Correo, Usuario, FiltroCorreo y Estadisticas
+│   │   ├── repositorio/
+│   │   │   ├── repositorio.go      # Persistencia atómica en JSON con bloqueo mutex
+│   │   │   └── repositorio_test.go # Pruebas unitarias de persistencia
+│   │   └── servicio/servicio.go    # Validaciones de reglas de dominio
+│   ├── go.mod
+│   └── go.sum
+├── auth-service/
+│   ├── main.py                     # Servicio FastAPI (/login, /verify-otp, /register, /admin/users)
+│   └── requirements.txt            # Dependencias Python (fastapi, uvicorn, bcrypt, PyJWT)
+├── network/
+│   ├── addressing/                 # Tablas de direccionamiento VLSM
+│   ├── configs/                    # Respaldos de configuración Cisco y OpenWrt
+│   └── diagrams/                   # Topología lógica y física
+├── docs/                           # Entregables PDF y diagramas editables
+├── .env.example                    # Plantilla de variables de entorno
+├── LICENSE
+└── README.md
