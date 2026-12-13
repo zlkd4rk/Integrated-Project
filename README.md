@@ -1,7 +1,7 @@
 # Integrated-Project
 # Plataforma Empresarial Distribuida: Sistema de Gestión de Correos
 
-Este repositorio contiene el código fuente (cliente y servidor en Go), el microservicio de autenticación en FastAPI, la configuración de infraestructura de red y la documentación técnica del proyecto integrador.
+Este repositorio contiene el código fuente (servidor HTTP REST y cliente con interfaz gráfica en Go), el microservicio de autenticación en FastAPI, la configuración de infraestructura de red y la documentación técnica del proyecto integrador (Grupo 5).
 
 ## Presentación del Proyecto
 - **[Enlace al video de presentación](https://drive.google.com/drive/folders/1nvStXRS_E7MsvUriILg4JqHhyJCze5G3?usp=sharing)**
@@ -10,68 +10,84 @@ Este repositorio contiene el código fuente (cliente y servidor en Go), el micro
 - **[Fase 2 — Especificación y Arquitectura](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/POO%20Fase%202%20PI.pdf)**
 - **[Fase 3 — Diseño Detallado y Plan de Pruebas](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase3_POO_Grupo_5.pdf)**
 - **[Fase 4 — Informe Final de Implementación y Pruebas](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Fase4_POO_Grupo5.pdf)**
+- **[Entrega Final — Interfaz Gráfica, Accesibilidad y Usabilidad](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Interfaz_POO_Grupo5.pdf)**
+
+---
+
+## Interfaz gráfica
+El menú de consola inicial fue reemplazado por una interfaz gráfica implementada en el paquete `app-go/internal/gui` (`gui.go` y `gui_test.go`) y arrancada desde `app-go/cmd/cliente/main.go`, reutilizando las clases y el cliente HTTP de `app-go/internal/cliente` sin duplicar lógica de negocio.
+
+El informe completo con las capturas en ejecución distribuida (equipo cliente y equipo servidor distintos con direcciones IP visibles), la matriz de verificación de accesibilidad (`RNF-05`) y los resultados de evaluación de usabilidad con participantes externos se encuentra en:
+- **[docs/Interfaz_POO_Grupo5.pdf](https://github.com/zlkd4rk/Integrated-Project/blob/main/docs/Interfaz_POO_Grupo5.pdf)**
 
 ---
 
 ## Arquitectura del Proyecto
 
 El proyecto implementa una solución tecnológica distribuida entre dos sedes (Sede A y Sede B), integrando desarrollo de software, seguridad e infraestructura de comunicaciones:
-- **App-Go:** Servidor HTTP REST y cliente de consola desarrollados en Go para la gestión de correos internos, control de propiedad (anti-IDOR) y administración por roles.
-- **Auth-Service:** API REST desarrollada en FastAPI (Python) para el registro, autenticación con contraseña (*bcrypt*), verificación en dos pasos mediante código OTP de 6 dígitos (vigencia de 5 minutos) y emisión de tokens JWT (`HS256`).
-- **Network:** Infraestructura de red segmentada mediante VLANs, enrutamiento OSPFv2, Router-on-a-Stick con OpenWrt y switches Cisco, conectando ambas sedes a través de un enlace inalámbrico.
+- **App-Go (`app-go/`):** Servidor HTTP REST (`cmd/servidor`) y cliente con interfaz gráfica (`cmd/cliente` + `internal/gui`) desarrollados en Go para la gestión de correos internos, control de propiedad (anti-IDOR), administración por roles y manejo controlado de fallos de red.
+- **Auth-Service (`auth-service/`):** API REST desarrollada en FastAPI (Python) para el registro, activación de cuentas por invitación, autenticación con contraseña (*bcrypt*), verificación en dos pasos mediante código OTP de 6 dígitos enviado por correo electrónico y emisión de tokens JWT (`HS256`).
+- **Network (`network/`):** Infraestructura de red segmentada mediante VLANs, enrutamiento OSPFv2, Router-on-a-Stick con OpenWrt y switches Cisco, conectando ambas sedes a través de un enlace inalámbrico.
+
+---
 
 ## Requisitos de Ejecución
-- **Software**: Go 1.23+, Python 3.10+, Cisco Packet Tracer.
-- **Dependencias Python**: fastapi, uvicorn, bcrypt, PyJWT (listadas en auth-service/requirements.txt).
-- **Infraestructura**: Imágenes de OpenWrt, switches Cisco (LACP/PAgP, RSTP).
-- **Despliegue**: WSL (Windows Subsystem for Linux) o entorno Linux/Windows nativo.
+- **Software:** Go 1.23+, Python 3.10+, Git.
+- **Dependencias Python (`auth-service/requirements.txt`):** `fastapi`, `uvicorn`, `bcrypt`, `PyJWT` (y librerías declaradas en `requirements.txt`).
+- **Infraestructura (simulación de red):** Cisco Packet Tracer e imágenes de OpenWrt.
+- **Despliegue:** WSL (Windows Subsystem for Linux) o entorno Linux/Windows nativo en equipos separados dentro de la misma red.
+
+---
+
+## Instalación y Ejecución
+
+
+
 
 ## Estructura del Repositorio
 
 Integrated-Project/
 ├── app-go/
 │   ├── cmd/
-│   │   ├── cliente/
-│   │   │   └── main.go             # Arranca la interfaz gráfica (llama a internal/gui)
-│   │   └── servidor/
-│   │       └── main.go             # Arranca el servidor HTTP REST
-│   ├── data/
-│   │   └── .gitkeep                # Mantiene la carpeta data/ en Git sin subir los .json locales
+│   │   ├── cliente/main.go         # Punto de entrada de la interfaz gráfica
+│   │   └── servidor/main.go        # Punto de entrada del servidor HTTP
+│   ├── data/.gitkeep               # Directorio de almacenamiento local
 │   ├── internal/
-│   │   ├── cliente/
-│   │   │   └── cliente.go          # Cliente HTTP hacia servidor Go y FastAPI
-│   │   ├── config/
-│   │   │   └── config.go           # Lectura de variables desde .env (sin secretos en código)
+│   │   ├── cliente/cliente.go      # Cliente HTTP con inyección de token Bearer JWT
+│   │   ├── config/config.go        # Lectura de configuración desde variables de entorno
 │   │   ├── gui/
-│   │   │   ├── gui.go              # Interfaz gráfica completa (Login, OTP, Bandejas, Admin, Errores)
+│   │   │   ├── gui.go              # Interfaz gráfica completa y manejo de errores en pantalla
 │   │   │   └── gui_test.go         # Pruebas unitarias de la interfaz gráfica
-│   │   ├── handler/
-│   │   │   └── handler.go          # Rutas REST, anti-IDOR y manejo de FastAPI caído
+│   │   ├── handler/handler.go      # Rutas REST, validaciones IDOR y proxy hacia FastAPI
 │   │   ├── middleware/
-│   │   │   ├── jwt.go              # Validación HMAC-SHA256 con JWT_SECRET
-│   │   │   └── jwt_test.go         # Pruebas unitarias JWT
-│   │   ├── modelo/
-│   │   │   └── modelo.go           # Structs Correo, Usuario, FiltroCorreo, Estadisticas
+│   │   │   ├── jwt.go              # Validación de firma HMAC-SHA256 y control de rol admin
+│   │   │   └── jwt_test.go         # Pruebas unitarias de tokens JWT
+│   │   ├── modelo/modelo.go        # Estructuras Correo, Usuario, FiltroCorreo y Estadisticas
 │   │   ├── repositorio/
-│   │   │   ├── repositorio.go      # Persistencia atómica en JSON con mutex
+│   │   │   ├── repositorio.go      # Persistencia atómica en JSON con bloqueo mutex
 │   │   │   └── repositorio_test.go # Pruebas unitarias de persistencia
-│   │   └── servicio/
-│   │       └── servicio.go         # Reglas de negocio
+│   │   └── servicio/servicio.go    # Validaciones de reglas de dominio
 │   ├── go.mod
 │   └── go.sum
 ├── auth-service/
-│   ├── main.py                     # API FastAPI (/login, /verify-otp, /register, /activate, /admin/users)
-│   └── requirements.txt            # Dependencias Python (74 bytes, ya poblado en el .zip)
-├── network/                        # SE CONSERVA de tu repositorio actual
-│   ├── addressing/
-│   ├── configs/
-│   └── diagrams/
-├── docs/                           
-│   ├── POO Fase 2 PI.pdf
-│   ├── Fase3_POO_Grupo_5.pdf
-│   ├── Fase4_POO_Grupo5.pdf        
-│   └── Interfaz_POO_Grupo5.pdf     
-├── .env.example                    # Plantilla de variables de entorno 
-├── .gitignore                      # Ignora .env, binarios y archivos de datos 
+│   ├── main.py                     # Servicio FastAPI (/login, /verify-otp, /register, /activate, /admin/users)
+│   └── requirements.txt            # Dependencias Python
+├── network/
+│   ├── addressing/                 # Tablas de direccionamiento VLSM
+│   ├── configs/                    # Respaldos de configuración Cisco y OpenWrt
+│   └── diagrams/                   # Topología lógica y física
+├── docs/                           # Entregables PDF (Fases 2, 3, 4 e Interfaz Gráfica)
+├── .env.example                    # Plantilla de variables de entorno
 ├── LICENSE
-└── README.md                       # Fusionado 
+└── README.md
+
+## Créditos y Herramientas Utilizadas
+## Librerías de Go: 
+Biblioteca estándar de Go (net/http, html/template, encoding/json, sync) / paquetes declarados en app-go/go.mod.
+
+## Librerías de Python (auth-service):
+FastAPI, Uvicorn, bcrypt, PyJWT (listadas en auth-service/requirements.txt).
+
+## Asistencia de Inteligencia Artificial:
+Gemini (Google AI): Apoyo a la redacción y corrección de ortografía, junto con el apoyo a la creación y orientación básica para el proyecyo
+ChatGpt (Google AI): Apoyo para corrección de errores en codigo como en otras áreas del proyectos 
