@@ -39,11 +39,6 @@ El proyecto implementa una solución tecnológica distribuida entre dos sedes (S
 
 ---
 
-## Instalación y Ejecución
-
-
-
-
 ## Estructura del Repositorio
 
 Integrated-Project/
@@ -91,3 +86,57 @@ FastAPI, Uvicorn, bcrypt, PyJWT (listadas en auth-service/requirements.txt).
 ## Asistencia de Inteligencia Artificial:
 Gemini (Google AI): Apoyo a la redacción y corrección de ortografía, junto con el apoyo a la creación y orientación básica para el proyecyo
 ChatGpt (Google AI): Apoyo para corrección de errores en codigo como en otras áreas del proyectos 
+
+## Instalación y Ejecución
+
+### 1. Clonar el repositorio y configurar variables de entorno
+Ejecutar en ambos equipos (Equipo Servidor y Equipo Cliente):
+```bash
+git clone [https://github.com/zlkd4rk/Integrated-Project.git](https://github.com/zlkd4rk/Integrated-Project.git)
+cd Integrated-Project
+cp .env.example .env
+``` 
+
+### 2. Instalar dependencias y compilar 
+## En el Equipo Servidor:
+# Microservicio de autenticación FastAPI
+```bash
+cd auth-service
+python3 -m venv venv
+source venv/bin/activate        # En Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cd ..
+```
+# Servidor HTTP en Go
+```bash
+cd app-go
+go mod download
+go test ./...
+go build ./...
+cd ..
+```
+## En el Equipo Cliente (Interfaz Gráfica):
+```bash
+cd app-go
+go mod download
+go test ./...
+go build ./...
+cd ..
+```
+### 3. Ejecución en dos equipos 
+# En el Equipo Servidor:
+Iniciar FastAPI:
+```bash
+cd auth-service && source venv/bin/activate
+uvicorn main:app --host 0.0.0.0 --port 8000
+```
+Iniciar servidor Go:
+```bash
+cd app-go && go run ./cmd/servidor
+```
+# En el Equipo Cliente:
+
+* Configurar en .env la IP del servidor y ejecutar la interfaz gráfica: 
+```bash
+cd app-go && go run ./cmd/cliente
+```
