@@ -28,35 +28,50 @@ El proyecto implementa una solución tecnológica distribuida entre dos sedes (S
 
 ## Estructura del Repositorio
 
-```text
 Integrated-Project/
 ├── app-go/
 │   ├── cmd/
-│   │   ├── cliente/main.go         # Punto de entrada del cliente de consola
-│   │   └── servidor/main.go        # Punto de entrada del servidor HTTP
+│   │   ├── cliente/
+│   │   │   └── main.go             # Arranca la interfaz gráfica (llama a internal/gui)
+│   │   └── servidor/
+│   │       └── main.go             # Arranca el servidor HTTP REST
+│   ├── data/
+│   │   └── .gitkeep                # Mantiene la carpeta data/ en Git sin subir los .json locales
 │   ├── internal/
-│   │   ├── cliente/cliente.go      # Cliente HTTP con inyección de token Bearer JWT
-│   │   ├── config/config.go        # Lectura de configuración desde variables de entorno
-│   │   ├── handler/handler.go      # Rutas REST, validaciones IDOR y proxy hacia FastAPI
-│   │   ├── interfaz/menu.go        # Menús interactivos de consola
+│   │   ├── cliente/
+│   │   │   └── cliente.go          # Cliente HTTP hacia servidor Go y FastAPI
+│   │   ├── config/
+│   │   │   └── config.go           # Lectura de variables desde .env (sin secretos en código)
+│   │   ├── gui/
+│   │   │   ├── gui.go              # Interfaz gráfica completa (Login, OTP, Bandejas, Admin, Errores)
+│   │   │   └── gui_test.go         # Pruebas unitarias de la interfaz gráfica
+│   │   ├── handler/
+│   │   │   └── handler.go          # Rutas REST, anti-IDOR y manejo de FastAPI caído
 │   │   ├── middleware/
-│   │   │   ├── jwt.go              # Validación de firma HMAC-SHA256 y control de rol admin
-│   │   │   └── jwt_test.go         # Pruebas unitarias de tokens JWT
-│   │   ├── modelo/modelo.go        # Estructuras Correo, Usuario, FiltroCorreo y Estadisticas
+│   │   │   ├── jwt.go              # Validación HMAC-SHA256 con JWT_SECRET
+│   │   │   └── jwt_test.go         # Pruebas unitarias JWT
+│   │   ├── modelo/
+│   │   │   └── modelo.go           # Structs Correo, Usuario, FiltroCorreo, Estadisticas
 │   │   ├── repositorio/
-│   │   │   ├── repositorio.go      # Persistencia atómica en JSON con bloqueo mutex
+│   │   │   ├── repositorio.go      # Persistencia atómica en JSON con mutex
 │   │   │   └── repositorio_test.go # Pruebas unitarias de persistencia
-│   │   └── servicio/servicio.go    # Validaciones de reglas de dominio
+│   │   └── servicio/
+│   │       └── servicio.go         # Reglas de negocio
 │   ├── go.mod
 │   └── go.sum
 ├── auth-service/
-│   ├── main.py                     # Servicio FastAPI (/login, /verify-otp, /register, /admin/users)
-│   └── requirements.txt            # Dependencias Python (fastapi, uvicorn, bcrypt, PyJWT)
-├── network/
-│   ├── addressing/                 # Tablas de direccionamiento VLSM
-│   ├── configs/                    # Respaldos de configuración Cisco y OpenWrt
-│   └── diagrams/                   # Topología lógica y física
-├── docs/                           # Entregables PDF y diagramas editables
-├── .env.example                    # Plantilla de variables de entorno
+│   ├── main.py                     # API FastAPI (/login, /verify-otp, /register, /activate, /admin/users)
+│   └── requirements.txt            # Dependencias Python (74 bytes, ya poblado en el .zip)
+├── network/                        # SE CONSERVA de tu repositorio actual
+│   ├── addressing/
+│   ├── configs/
+│   └── diagrams/
+├── docs/                           
+│   ├── POO Fase 2 PI.pdf
+│   ├── Fase3_POO_Grupo_5.pdf
+│   ├── Fase4_POO_Grupo5.pdf        
+│   └── Interfaz_POO_Grupo5.pdf     
+├── .env.example                    # Plantilla de variables de entorno 
+├── .gitignore                      # Ignora .env, binarios y archivos de datos 
 ├── LICENSE
-└── README.md
+└── README.md                       # Fusionado 
