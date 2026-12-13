@@ -41,6 +41,7 @@ El proyecto implementa una solución tecnológica distribuida entre dos sedes (S
 
 ## Estructura del Repositorio
 
+```text
 Integrated-Project/
 ├── app-go/
 │   ├── cmd/
@@ -75,6 +76,7 @@ Integrated-Project/
 ├── .env.example                    # Plantilla de variables de entorno
 ├── LICENSE
 └── README.md
+```
 
 ## Créditos y Herramientas Utilizadas
 ## Librerías de Go: 
