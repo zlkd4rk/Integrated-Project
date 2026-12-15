@@ -78,6 +78,15 @@ Integrated-Project/
 └── README.md
 ```
 
+## Análisis estadístico 
+- **Tabla 1** Tiempo de respuesta del backend en Go al enviar correos (ms)
+![alt text](image.png)
+- **Tabla 2** Tiempo de autenticación con código de 6 dígitos en FastAPI (s)
+![alt text](image-1.png)
+- **Tabla 3** Correos enviados por día por empleado
+![alt text](image-2.png)
+![alt text](image-3.png)
+
 ## Créditos y Herramientas Utilizadas
 ## Librerías de Go: 
 Biblioteca estándar de Go (net/http, html/template, encoding/json, sync) / paquetes declarados en app-go/go.mod.
